@@ -1,3 +1,5 @@
+pub mod mcp;
+pub mod skill;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -37,7 +39,7 @@ impl ToolCtx {
             root,
             http: reqwest::Client::builder()
                 .timeout(std::time::Duration::from_secs(25))
-                .user_agent(format!("termagent/{}", crate::VERSION))
+                .user_agent(format!("rixagent/{}", crate::VERSION))
                 .build()
                 .unwrap_or_default(),
             todos: Arc::new(Mutex::new(Vec::new())),
@@ -86,7 +88,6 @@ pub trait Tool: Send + Sync {
     }
     fn run<'a>(&'a self, args: &'a Value, ctx: &'a ToolCtx) -> BoxFuture<'a, Result<String>>;
 }
-
 pub fn all() -> Vec<Box<dyn Tool>> {
     vec![
         Box::new(read::Read),
@@ -98,6 +99,8 @@ pub fn all() -> Vec<Box<dyn Tool>> {
         Box::new(bash::Bash),
         Box::new(todo::Todo),
         Box::new(webfetch::WebFetch),
+        Box::new(mcp::Mcp),
+        Box::new(skill::Skill), // <--- أضف هذا السطر هنا
     ]
 }
 

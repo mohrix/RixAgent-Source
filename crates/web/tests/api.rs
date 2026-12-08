@@ -4,9 +4,9 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use futures_util::{SinkExt, StreamExt};
 use http_body_util::BodyExt;
-use termagent_core::registry::{Model, Protocol, Provider, Registry};
-use termagent_core::{Config, Effort};
-use termagent_web::{build_state, State};
+use rixagent_core::registry::{Model, Protocol, Provider, Registry};
+use rixagent_core::{Config, Effort};
+use rixagent_web::{build_state, State};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 use tower::ServiceExt;
@@ -97,7 +97,7 @@ async fn state() -> State {
 }
 
 async fn call(st: &State, req: Request<Body>) -> (StatusCode, String) {
-    let app = termagent_web::app(st.clone());
+    let app = rixagent_web::app(st.clone());
     let resp = app.oneshot(req).await.unwrap();
     let status = resp.status();
     let bytes = resp.into_body().collect().await.unwrap().to_bytes();
@@ -108,7 +108,7 @@ fn authorized(st: &State, method: &str, uri: &str) -> Request<Body> {
     Request::builder()
         .method(method)
         .uri(uri)
-        .header("x-termagent-token", &st.token)
+        .header("x-rixagent-token", &st.token)
         .header("content-type", "application/json")
         .body(Body::empty())
         .unwrap()
@@ -179,7 +179,7 @@ async fn onboarding_requires_a_key_then_succeeds() {
     let req = Request::builder()
         .method("POST")
         .uri("/api/onboard")
-        .header("x-termagent-token", &st.token)
+        .header("x-rixagent-token", &st.token)
         .header("content-type", "application/json")
         .body(Body::from(body))
         .unwrap();
@@ -193,7 +193,7 @@ async fn onboarding_requires_a_key_then_succeeds() {
     let req = Request::builder()
         .method("POST")
         .uri("/api/onboard")
-        .header("x-termagent-token", &st.token)
+        .header("x-rixagent-token", &st.token)
         .header("content-type", "application/json")
         .body(Body::from(body))
         .unwrap();
@@ -226,7 +226,7 @@ async fn websocket_streams_a_turn_end_to_end() {
     let st = state().await;
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let port = listener.local_addr().unwrap().port();
-    let app = termagent_web::app(st.clone());
+    let app = rixagent_web::app(st.clone());
     tokio::spawn(async move {
         let _ = axum::serve(listener, app).await;
     });

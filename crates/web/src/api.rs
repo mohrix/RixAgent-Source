@@ -8,8 +8,8 @@ use axum::routing::{get, patch, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use termagent_core::session::{self, Session};
-use termagent_core::{Effort, Registry};
+use rixagent_core::session::{self, Session};
+use rixagent_core::{Effort, Registry};
 
 use crate::state::State;
 
@@ -32,7 +32,7 @@ pub fn router(state: State) -> Router<State> {
 async fn auth(AxumState(state): AxumState<State>, req: Request, next: Next) -> Response {
     let token = req
         .headers()
-        .get("x-termagent-token")
+        .get("x-rixagent-token")
         .and_then(|v| v.to_str().ok());
     if token != Some(state.token.as_str()) {
         return (

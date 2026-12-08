@@ -149,7 +149,7 @@ impl Registry {
     pub async fn refresh() -> Result<Registry> {
         let client = reqwest::Client::builder()
             .timeout(Duration::from_secs(25))
-            .user_agent(format!("termagent/{}", crate::VERSION))
+            .user_agent(format!("rixagent/{}", crate::VERSION))
             .build()
             .map_err(|e| Error::Http(e.to_string()))?;
         let resp = client
@@ -185,7 +185,7 @@ impl Registry {
         }
     }
 
-    /// Turn the models.dev document into the trimmed shape termagent uses.
+    /// Turn the models.dev document into the trimmed shape rixagent uses.
     pub fn from_models_dev(body: &str) -> Result<Registry> {
         let root: Value = serde_json::from_str(body)?;
         let obj = root

@@ -2,9 +2,9 @@
 
 mod common;
 
-use termagent_core::registry::{Model, Protocol, Provider, Registry};
-use termagent_core::types::Effort;
-use termagent_core::Config;
+use rixagent_core::registry::{Model, Protocol, Provider, Registry};
+use rixagent_core::types::Effort;
+use rixagent_core::Config;
 
 #[test]
 fn snapshot_has_supported_providers_and_models() {
@@ -223,7 +223,7 @@ fn seeded_provider_roundtrip() {
 fn sessions_rename_and_delete() {
     let _ = common::test_config_dir();
     let work = tempfile::tempdir().unwrap();
-    let session = termagent_core::session::Session::new(
+    let session = rixagent_core::session::Session::new(
         work.path(),
         "anthropic",
         "claude-fable-5-2",
@@ -231,20 +231,20 @@ fn sessions_rename_and_delete() {
     )
     .unwrap();
     let id = session.meta.id.clone();
-    termagent_core::session::rename(&id, "fix the flaky test").unwrap();
-    let listed = termagent_core::session::list();
+    rixagent_core::session::rename(&id, "fix the flaky test").unwrap();
+    let listed = rixagent_core::session::list();
     let meta = listed.iter().find(|m| m.id == id).unwrap();
     assert_eq!(meta.title, "fix the flaky test");
-    termagent_core::session::delete(&id).unwrap();
-    assert!(!termagent_core::session::list().iter().any(|m| m.id == id));
-    assert!(termagent_core::session::Session::open("../../etc/passwd").is_err());
+    rixagent_core::session::delete(&id).unwrap();
+    assert!(!rixagent_core::session::list().iter().any(|m| m.id == id));
+    assert!(rixagent_core::session::Session::open("../../etc/passwd").is_err());
 }
 
 #[test]
 fn session_replays_history_and_title() {
     let _ = common::test_config_dir();
     let work = tempfile::tempdir().unwrap();
-    let mut session = termagent_core::session::Session::new(
+    let mut session = rixagent_core::session::Session::new(
         work.path(),
         "anthropic",
         "claude-fable-5-2",
@@ -252,8 +252,8 @@ fn session_replays_history_and_title() {
     )
     .unwrap();
     let id = session.meta.id.clone();
-    use termagent_core::session::Stored;
-    use termagent_core::types::Risk;
+    use rixagent_core::session::Stored;
+    use rixagent_core::types::Risk;
     session
         .append(&Stored::User {
             text: "read main.rs".into(),
@@ -284,7 +284,7 @@ fn session_replays_history_and_title() {
         .unwrap();
     session.apply_title("read main.rs").unwrap();
 
-    let reopened = termagent_core::session::Session::open(&id).unwrap();
+    let reopened = rixagent_core::session::Session::open(&id).unwrap();
     assert_eq!(reopened.meta.title, "read main.rs");
     let messages = reopened.messages();
     assert_eq!(messages.len(), 3);

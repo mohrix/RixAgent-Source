@@ -2,9 +2,9 @@ use std::sync::mpsc::Receiver;
 use std::time::Instant;
 
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use termagent_core::session::{self, Session, SessionMeta, Stored};
-use termagent_core::types::{AgentEvent, ApprovalRequest, Effort, Risk, Usage};
-use termagent_core::{Config, Registry};
+use rixagent_core::session::{self, Session, SessionMeta, Stored};
+use rixagent_core::types::{AgentEvent, ApprovalRequest, Effort, Risk, Usage};
+use rixagent_core::{Config, Registry};
 use tokio::sync::mpsc::UnboundedSender;
 use tokio_util::sync::CancellationToken;
 
@@ -134,7 +134,9 @@ pub const SLASH_COMMANDS: &[(&str, &str)] = &[
     ("/compact", "context and session notes"),
     ("/help", "keys and commands"),
     ("/clear", "start a clean session"),
-    ("/exit", "quit termagent"),
+    ("/about", "Developer info and contacts"),
+    ("/skills", "list available custom skills"),
+    ("/exit", "quit rixagent"),
 ];
 
 pub struct App {
@@ -335,7 +337,7 @@ impl App {
         }
         self.chat.items.clear();
         self.chat.live = Live::None;
-        self.chat.usage = termagent_core::types::Usage::default();
+        self.chat.usage = rixagent_core::types::Usage::default();
         for event in events {
             match event {
                 Stored::User { text } => self.chat.items.push(Item::User(text)),
@@ -364,7 +366,7 @@ impl App {
                 } => self.chat.items.push(Item::Tool(ToolCard {
                     id,
                     name,
-                    summary: termagent_core::safety::summarize_args(&args),
+                    summary: rixagent_core::safety::summarize_args(&args),
                     risk,
                     running: false,
                     ok,
@@ -417,7 +419,7 @@ impl App {
                 self.chat.message(Item::Tool(ToolCard {
                     id,
                     name,
-                    summary: termagent_core::safety::summarize_args(&args),
+                    summary: rixagent_core::safety::summarize_args(&args),
                     risk,
                     running: true,
                     ok: true,
@@ -818,7 +820,7 @@ impl App {
         }
     }
 
-    pub fn picker_model_list(&self, picker: &ModelPicker) -> Vec<termagent_core::Model> {
+    pub fn picker_model_list(&self, picker: &ModelPicker) -> Vec<rixagent_core::Model> {
         let providers = self.registry.for_config(&self.cfg);
         let Some(provider) = providers.get(picker.provider_sel) else {
             return Vec::new();
@@ -836,7 +838,7 @@ impl App {
             .collect()
     }
 
-    pub fn picker_provider_list(&self, picker: &ModelPicker) -> Vec<termagent_core::Provider> {
+    pub fn picker_provider_list(&self, picker: &ModelPicker) -> Vec<rixagent_core::Provider> {
         let query = picker.provider_query.value().to_lowercase();
         self.registry
             .for_config(&self.cfg)
@@ -955,7 +957,7 @@ impl App {
                 self.screen = Screen::Onboarding;
             }
             "/tools" => {
-                let names: Vec<&str> = termagent_core::tools::all()
+                let names: Vec<&str> = rixagent_core::tools::all()
                     .iter()
                     .map(|t| t.name())
                     .collect();

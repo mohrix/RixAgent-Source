@@ -2,11 +2,11 @@ mod common;
 
 use std::sync::Arc;
 
-use termagent_core::registry::{Model, Protocol, Provider, Registry};
-use termagent_core::session::Session;
-use termagent_core::tools::ApproveFn;
-use termagent_core::types::{AgentEvent, Effort};
-use termagent_core::{Agent, Config};
+use rixagent_core::registry::{Model, Protocol, Provider, Registry};
+use rixagent_core::session::Session;
+use rixagent_core::tools::ApproveFn;
+use rixagent_core::types::{AgentEvent, Effort};
+use rixagent_core::{Agent, Config};
 use tokio::sync::mpsc;
 
 fn registry(base: &str) -> Registry {
@@ -125,7 +125,7 @@ async fn cancellation_stops_the_turn() {
     let cancel = tokio_util::sync::CancellationToken::new();
     cancel.cancel();
     let err = agent.run_turn("do work", cancel).await.unwrap_err();
-    assert!(matches!(err, termagent_core::Error::Cancelled));
+    assert!(matches!(err, rixagent_core::Error::Cancelled));
     assert!(agent.session.messages().is_empty());
 }
 

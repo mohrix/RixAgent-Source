@@ -7,8 +7,8 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 
 use axum::Router;
-use termagent_core::types::AgentEvent;
-use termagent_core::{Config, Registry};
+use rixagent_core::types::AgentEvent;
+use rixagent_core::{Config, Registry};
 use tokio::sync::{broadcast, RwLock};
 
 pub use state::State;
@@ -50,22 +50,22 @@ pub fn app(state: State) -> Router {
         .with_state(state)
 }
 
-pub async fn serve(cfg: Config, registry: Registry, port: u16) -> termagent_core::Result<()> {
+pub async fn serve(cfg: Config, registry: Registry, port: u16) -> rixagent_core::Result<()> {
     let cwd = std::env::current_dir()?;
     let configured = cfg.is_configured(&registry);
     let state = build_state(cfg, registry, cwd, port);
     if configured {
         if let Err(e) = state.start_agent(None).await {
-            eprintln!("termagent: {e}");
+            eprintln!("rixagent: {e}");
         }
     }
 
     let listener = tokio::net::TcpListener::bind(("127.0.0.1", port))
         .await
-        .map_err(|e| termagent_core::Error::Config(format!("cannot bind 127.0.0.1:{port}: {e}")))?;
-    println!("termagent web: http://127.0.0.1:{port}  (local only, token protected)");
+        .map_err(|e| rixagent_core::Error::Config(format!("cannot bind 127.0.0.1:{port}: {e}")))?;
+    println!("rixagent web: http://127.0.0.1:{port}  (local only, token protected)");
     axum::serve(listener, app(state))
         .await
-        .map_err(|e| termagent_core::Error::Http(e.to_string()))?;
+        .map_err(|e| rixagent_core::Error::Http(e.to_string()))?;
     Ok(())
 }

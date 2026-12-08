@@ -1,10 +1,10 @@
 mod common;
 
 use serde_json::json;
-use termagent_core::providers::{self, ChatRequest, ProviderSpec};
-use termagent_core::registry::Protocol;
-use termagent_core::types::{Delta, Effort, Message};
-use termagent_core::{Config, Registry};
+use rixagent_core::providers::{self, ChatRequest, ProviderSpec};
+use rixagent_core::registry::Protocol;
+use rixagent_core::types::{Delta, Effort, Message};
+use rixagent_core::{Config, Registry};
 use tokio_util::sync::CancellationToken;
 
 fn req() -> ChatRequest {
@@ -135,7 +135,7 @@ async fn cancellation_wins_before_request() {
     let err = providers::stream(&spec(&base, Protocol::OpenAi), &req(), &cancel, &mut |_| {})
         .await
         .unwrap_err();
-    assert!(matches!(err, termagent_core::Error::Cancelled));
+    assert!(matches!(err, rixagent_core::Error::Cancelled));
 }
 
 #[test]
@@ -226,7 +226,7 @@ async fn toggle_models_do_not_send_reasoning_effort() {
     });
 
     let mut request = req();
-    request.effort = termagent_core::Effort::Auto;
+    request.effort = rixagent_core::Effort::Auto;
     let out = providers::stream(
         &spec(&format!("http://{addr}"), Protocol::OpenAi),
         &request,
@@ -273,7 +273,7 @@ async fn reasoning_toggle_falls_back_when_a_gateway_rejects_it() {
     });
 
     let mut request = req();
-    request.effort = termagent_core::Effort::Auto;
+    request.effort = rixagent_core::Effort::Auto;
     let out = providers::stream(
         &spec(&format!("http://{addr}"), Protocol::OpenAi),
         &request,

@@ -4,12 +4,12 @@ use std::sync::mpsc::channel;
 
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
-use termagent_core::types::{ApprovalRequest, Effort, Risk};
-use termagent_core::{Config, Registry};
-use termagent_tui::app::{App, Item, ModelPicker, Overlay, Pane, ToolCard};
-use termagent_tui::onboarding::Step;
-use termagent_tui::ui;
-use termagent_tui::worker::{Approvals, Command, TuiEvent};
+use rixagent_core::types::{ApprovalRequest, Effort, Risk};
+use rixagent_core::{Config, Registry};
+use rixagent_tui::app::{App, Item, ModelPicker, Overlay, Pane, ToolCard};
+use rixagent_tui::onboarding::Step;
+use rixagent_tui::ui;
+use rixagent_tui::worker::{Approvals, Command, TuiEvent};
 
 fn app(cfg: Config) -> App {
     let registry = Registry::snapshot().unwrap();
@@ -54,7 +54,7 @@ fn configured() -> Config {
 fn first_run_shows_provider_picker() {
     let app = app(Config::default());
     let screen = render(&app, 120, 36);
-    assert!(screen.contains("termagent"), "{screen}");
+    assert!(screen.contains("rixagent"), "{screen}");
     assert!(screen.contains("first run"));
     assert!(screen.contains("Pick a provider"));
     assert!(screen.contains("Anthropic"));
@@ -173,7 +173,7 @@ fn pasted_text_reaches_onboarding_fields() {
     {
         let ob = app.onboarding.as_mut().unwrap();
         ob.provider = Some(app.registry.provider("wandb").unwrap().clone());
-        ob.step = termagent_tui::onboarding::Step::Key;
+        ob.step = rixagent_tui::onboarding::Step::Key;
     }
     app.paste("sk-new-key");
     assert_eq!(app.onboarding.as_ref().unwrap().key.value(), "sk-new-key");
@@ -222,8 +222,8 @@ fn resume_asks_for_a_missing_key_before_effort() {
 fn key_command_jumps_to_the_key_field() {
     let registry = Registry::snapshot().unwrap();
     let cfg = configured();
-    let ob = termagent_tui::onboarding::Onboarding::key_only(&cfg, &registry);
-    assert_eq!(ob.step, termagent_tui::onboarding::Step::Key);
+    let ob = rixagent_tui::onboarding::Onboarding::key_only(&cfg, &registry);
+    assert_eq!(ob.step, rixagent_tui::onboarding::Step::Key);
     assert!(ob.provider.is_some());
     assert!(ob.notice.as_deref().unwrap_or("").contains("new key"));
 }

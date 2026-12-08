@@ -4,7 +4,7 @@ use ratatui::text::{Line, Span, Text};
 use ratatui::widgets::{Block, Borders, Clear, Paragraph, Wrap};
 use ratatui::Frame;
 
-use termagent_core::types::{ApprovalRequest, Effort, Risk};
+use rixagent_core::types::{ApprovalRequest, Effort, Risk};
 
 use crate::app::{
     App, ChatState, Item, Live, ModelPicker, Overlay, Pane, Screen, SessionPicker, Status,
@@ -106,8 +106,8 @@ fn draw_chat(f: &mut Frame, app: &App, area: Rect) {
     };
     let (status, status_style) = status_label(app);
     let left = vec![
-        Span::styled(" termagent", accent(p)),
-        Span::styled(format!(" {} ", termagent_core::VERSION), dim(p)),
+        Span::styled(" rixagent", accent(p)),
+        Span::styled(format!(" {} ", rixagent_core::VERSION), dim(p)),
         Span::styled("· ", dim(p)),
         Span::styled(ellipsize(&title, 40), base(p)),
         Span::styled("  ", dim(p)),
@@ -454,7 +454,7 @@ fn empty_state(p: &Palette, width: usize) -> Vec<Line<'static>> {
         Line::from(""),
         Line::from(vec![
             Span::raw("  "),
-            Span::styled("termagent", accent(p)),
+            Span::styled("rixagent", accent(p)),
             Span::styled(" runs in this workspace.", base(p)),
         ]),
     ];
@@ -501,8 +501,8 @@ fn draw_onboarding(f: &mut Frame, app: &App, area: Rect) {
     let (header, steps, body, footer) = (rows[0], rows[1], rows[2], rows[3]);
 
     let left = vec![
-        Span::styled(" termagent", accent(p)),
-        Span::styled(format!(" {} ", termagent_core::VERSION), dim(p)),
+        Span::styled(" rixagent", accent(p)),
+        Span::styled(format!(" {} ", rixagent_core::VERSION), dim(p)),
         Span::styled(
             if ob.reconfigure {
                 "· configure"
@@ -705,7 +705,7 @@ fn draw_key_step(f: &mut Frame, app: &App, ob: &Onboarding, area: Rect) {
         Span::styled("  Paste a key", base(p)),
         Span::styled(" (stored 0600 in ", dim(p)),
         Span::styled(
-            termagent_core::Config::path().display().to_string(),
+            rixagent_core::Config::path().display().to_string(),
             Style::default().fg(p.fg),
         ),
         Span::styled(")", dim(p)),

@@ -1,6 +1,6 @@
-use termagent_core::config::Config;
-use termagent_core::registry::{Model, Provider, Registry};
-use termagent_core::types::Effort;
+use rixagent_core::config::Config;
+use rixagent_core::registry::{Model, Provider, Registry};
+use rixagent_core::types::Effort;
 
 use crate::input::TextInput;
 

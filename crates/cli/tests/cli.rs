@@ -3,17 +3,17 @@ use predicates::prelude::*;
 
 #[test]
 fn version_prints_name_and_version() {
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .arg("--version")
         .assert()
         .success()
-        .stdout(predicate::str::contains("termagent 2.0.9"));
+        .stdout(predicate::str::contains("rixagent 2.0.9"));
 }
 
 #[test]
 fn help_documents_web_onboard_and_port() {
-    let out = Command::cargo_bin("termagent")
+    let out = Command::cargo_bin("rixagent")
         .unwrap()
         .arg("--help")
         .assert()
@@ -33,7 +33,7 @@ fn help_documents_web_onboard_and_port() {
 
 #[test]
 fn unknown_flag_is_a_usage_error() {
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .arg("--definitely-not-a-flag")
         .assert()
@@ -42,7 +42,7 @@ fn unknown_flag_is_a_usage_error() {
 
 #[test]
 fn port_must_be_a_real_port() {
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .args(["--web", "--port", "80"])
         .assert()
@@ -52,7 +52,7 @@ fn port_must_be_a_real_port() {
 #[test]
 fn one_shot_without_config_asks_for_onboarding() {
     let dir = tempfile::tempdir().unwrap();
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .env_remove("TERMAGENT_API_KEY")
@@ -67,7 +67,7 @@ fn one_shot_without_config_asks_for_onboarding() {
 #[test]
 fn invalid_effort_is_rejected() {
     let dir = tempfile::tempdir().unwrap();
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .args(["--effort", "turbo", "--list-models"])
@@ -79,7 +79,7 @@ fn invalid_effort_is_rejected() {
 #[test]
 fn base_url_creates_a_custom_provider() {
     let dir = tempfile::tempdir().unwrap();
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .args([
@@ -100,7 +100,7 @@ fn base_url_creates_a_custom_provider() {
 #[test]
 fn onboard_without_a_tty_explains_the_options() {
     let dir = tempfile::tempdir().unwrap();
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .arg("--onboard")
@@ -114,7 +114,7 @@ fn onboard_without_a_tty_explains_the_options() {
 #[test]
 fn status_reports_missing_setup() {
     let dir = tempfile::tempdir().unwrap();
-    Command::cargo_bin("termagent")
+    Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .arg("--status")
@@ -134,7 +134,7 @@ fn status_masks_the_stored_key() {
         "keys": {"anthropic": "sk-ant-very-secret-key-value"}
     });
     std::fs::write(dir.path().join("config.json"), config.to_string()).unwrap();
-    let output = Command::cargo_bin("termagent")
+    let output = Command::cargo_bin("rixagent")
         .unwrap()
         .env("TERMAGENT_CONFIG_DIR", dir.path())
         .arg("--status")

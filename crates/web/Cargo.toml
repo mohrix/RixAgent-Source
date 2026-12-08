@@ -1,11 +1,11 @@
 [package]
-name = "termagent-web"
+name = "rixagent-web"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-termagent-core = { path = "../core" }
+rixagent-core = { path = "../core" }
 axum = { version = "0.8", features = ["ws"] }
 tokio = { workspace = true }
 tokio-util = { workspace = true }

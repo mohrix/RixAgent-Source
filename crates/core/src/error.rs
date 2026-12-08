@@ -16,7 +16,7 @@ pub enum Error {
     Denied,
     #[error("cancelled")]
     Cancelled,
-    #[error("not configured: run `termagent --onboard` or set a provider key")]
+    #[error("not configured: run `rixagent --onboard` or set a provider key")]
     NotConfigured,
     #[error("{0}")]
     Terminal(String),

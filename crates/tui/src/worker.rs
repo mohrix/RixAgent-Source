@@ -4,10 +4,10 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use futures_util::future::BoxFuture;
-use termagent_core::session::SessionMeta;
-use termagent_core::tools::ApproveFn;
-use termagent_core::types::{AgentEvent, ApprovalRequest};
-use termagent_core::{Agent, Config, Error, Registry, Session};
+use rixagent_core::session::SessionMeta;
+use rixagent_core::tools::ApproveFn;
+use rixagent_core::types::{AgentEvent, ApprovalRequest};
+use rixagent_core::{Agent, Config, Error, Registry, Session};
 use tokio::sync::mpsc::UnboundedReceiver;
 use tokio_util::sync::CancellationToken;
 

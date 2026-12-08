@@ -6,10 +6,10 @@ use std::time::Duration;
 
 use futures_util::future::BoxFuture;
 use serde_json::{json, Value};
-use termagent_core::session::{self, Session, SessionMeta};
-use termagent_core::tools::ApproveFn;
-use termagent_core::types::{AgentEvent, ApprovalRequest, Usage};
-use termagent_core::{Agent, Config, Registry};
+use rixagent_core::session::{self, Session, SessionMeta};
+use rixagent_core::tools::ApproveFn;
+use rixagent_core::types::{AgentEvent, ApprovalRequest, Usage};
+use rixagent_core::{Agent, Config, Registry};
 use tokio::sync::{broadcast, oneshot, RwLock};
 use tokio_util::sync::CancellationToken;
 
@@ -93,7 +93,7 @@ impl State {
     pub async fn start_agent(
         &self,
         session_id: Option<String>,
-    ) -> termagent_core::Result<SessionMeta> {
+    ) -> rixagent_core::Result<SessionMeta> {
         let cfg = self.cfg.read().await.clone();
         let registry = self.registry.read().await.clone();
         let session = match session_id {
@@ -173,7 +173,7 @@ impl State {
         let totals = *self.totals.read().await;
         let model = registry.model(&cfg.provider, &cfg.model).cloned();
         json!({
-            "version": termagent_core::VERSION,
+            "version": rixagent_core::VERSION,
             "configured": configured,
             "provider": cfg.provider,
             "model": cfg.model,
@@ -220,7 +220,7 @@ pub fn event_json(ev: &AgentEvent) -> Option<Value> {
             "type": "tool_start",
             "id": id,
             "name": name,
-            "summary": termagent_core::safety::summarize_args(args),
+            "summary": rixagent_core::safety::summarize_args(args),
             "args": args,
             "risk": risk,
         }),

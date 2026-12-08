@@ -3,20 +3,20 @@ use std::process::ExitCode;
 use std::sync::Arc;
 
 use clap::Parser;
-use termagent_core::registry::{Model, Protocol, Provider};
-use termagent_core::session::Session;
-use termagent_core::tools::ApproveFn;
-use termagent_core::types::AgentEvent;
-use termagent_core::{Agent, Config, Effort, Registry, VERSION};
+use rixagent_core::registry::{Model, Protocol, Provider};
+use rixagent_core::session::Session;
+use rixagent_core::tools::ApproveFn;
+use rixagent_core::types::AgentEvent;
+use rixagent_core::{Agent, Config, Effort, Registry, VERSION};
 use tokio::sync::mpsc::unbounded_channel;
 use tokio_util::sync::CancellationToken;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "termagent",
+    name = "rixagent",
     version,
     about = "Coding agent in your terminal and browser",
-    long_about = "termagent runs a coding agent in a native terminal UI, or serves a local web chat on 127.0.0.1.\n\
+    long_about = "rixagent runs a coding agent in a native terminal UI, or serves a local web chat on 127.0.0.1.\n\
                   Providers and models come from models.dev. Runs entirely in user space; no root required.",
     disable_help_subcommand = true
 )]
@@ -91,16 +91,16 @@ fn main() -> ExitCode {
     match run(cli) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("termagent: {e}");
+            eprintln!("rixagent: {e}");
             ExitCode::FAILURE
         }
     }
 }
 
-fn run(cli: Cli) -> termagent_core::Result<()> {
+fn run(cli: Cli) -> rixagent_core::Result<()> {
     if let Some(dir) = &cli.cwd {
         std::env::set_current_dir(dir).map_err(|e| {
-            termagent_core::Error::Config(format!("cannot enter {}: {e}", dir.display()))
+            rixagent_core::Error::Config(format!("cannot enter {}: {e}", dir.display()))
         })?;
     }
     let cwd = std::env::current_dir()?;
@@ -142,8 +142,8 @@ fn run(cli: Cli) -> termagent_core::Result<()> {
         return Ok(());
     }
     if registry.providers.is_empty() {
-        return Err(termagent_core::Error::Registry(
-            "no providers available; run termagent --refresh".into(),
+        return Err(rixagent_core::Error::Registry(
+            "no providers available; run rixagent --refresh".into(),
         ));
     }
 
@@ -183,7 +183,7 @@ fn run(cli: Cli) -> termagent_core::Result<()> {
     if cli.list_models {
         let configured = registry.configured(&cfg);
         if configured.is_empty() {
-            print_line("no provider configured yet; run `termagent --onboard`");
+            print_line("no provider configured yet; run `rixagent --onboard`");
             print_line(&format!(
                 "registry: {} providers, {} models",
                 registry.providers.len(),
@@ -206,13 +206,13 @@ fn run(cli: Cli) -> termagent_core::Result<()> {
     }
 
     if cli.onboard {
-        return termagent_tui::run_onboarding(cfg, registry, cwd);
+        return rixagent_tui::run_onboarding(cfg, registry, cwd);
     }
     if cli.web {
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .build()?;
-        return runtime.block_on(termagent_web::serve(cfg, registry, cli.port));
+        return runtime.block_on(rixagent_web::serve(cfg, registry, cli.port));
     }
 
     let prompt = cli.prompt.join(" ");
@@ -226,7 +226,7 @@ fn run(cli: Cli) -> termagent_core::Result<()> {
             cli.auto_approve,
         );
     }
-    termagent_tui::run(cfg, registry, cwd, cli.session)
+    rixagent_tui::run(cfg, registry, cwd, cli.session)
 }
 
 fn one_shot(
@@ -236,9 +236,9 @@ fn one_shot(
     prompt: &str,
     session_id: Option<String>,
     auto_approve: bool,
-) -> termagent_core::Result<()> {
+) -> rixagent_core::Result<()> {
     if !cfg.is_configured(&registry) {
-        return Err(termagent_core::Error::NotConfigured);
+        return Err(rixagent_core::Error::NotConfigured);
     }
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -262,7 +262,7 @@ fn one_shot(
                     AgentEvent::ToolStart { name, args, .. } => {
                         eprintln!(
                             "\n· {name}: {}",
-                            termagent_core::safety::summarize_args(&args)
+                            rixagent_core::safety::summarize_args(&args)
                         );
                     }
                     AgentEvent::ToolResult { ok, .. } => {
@@ -292,7 +292,7 @@ fn one_shot(
     })
 }
 
-/// Writer that tolerates a closed pipe (`termagent --list-models | head`).
+/// Writer that tolerates a closed pipe (`rixagent --list-models | head`).
 fn print_line(line: &str) {
     use std::io::Write;
     let mut out = std::io::stdout();
@@ -303,8 +303,8 @@ fn print_status(
     cfg: &Config,
     registry: &Registry,
     cwd: &std::path::Path,
-) -> termagent_core::Result<()> {
-    print_line(&format!("termagent {VERSION}"));
+) -> rixagent_core::Result<()> {
+    print_line(&format!("rixagent {VERSION}"));
     print_line(&format!("config: {}", Config::path().display()));
     print_line(&format!("workspace: {}", cwd.display()));
 
@@ -342,7 +342,7 @@ fn print_status(
     Ok(())
 }
 
-fn key_source(cfg: &Config, provider: &termagent_core::Provider) -> String {
+fn key_source(cfg: &Config, provider: &rixagent_core::Provider) -> String {
     if let Some(key) = cfg.keys.get(&provider.id) {
         if !key.trim().is_empty() {
             return format!("configured (config, {})", mask_key(key));

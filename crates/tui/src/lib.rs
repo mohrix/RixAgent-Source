@@ -18,8 +18,8 @@ use crossterm::terminal::{
 };
 use ratatui::backend::CrosstermBackend;
 use ratatui::Terminal;
-use termagent_core::types::AgentEvent;
-use termagent_core::{Config, Registry};
+use rixagent_core::types::AgentEvent;
+use rixagent_core::{Config, Registry};
 use tokio::sync::mpsc::unbounded_channel;
 
 use crate::app::App;
@@ -30,12 +30,12 @@ pub fn run(
     registry: Registry,
     cwd: PathBuf,
     session_id: Option<String>,
-) -> termagent_core::Result<()> {
+) -> rixagent_core::Result<()> {
     run_inner(cfg, registry, cwd, false, session_id)
 }
 
 /// Always show the provider/key/model flow, even when a config exists.
-pub fn run_onboarding(cfg: Config, registry: Registry, cwd: PathBuf) -> termagent_core::Result<()> {
+pub fn run_onboarding(cfg: Config, registry: Registry, cwd: PathBuf) -> rixagent_core::Result<()> {
     run_inner(cfg, registry, cwd, true, None)
 }
 
@@ -45,10 +45,10 @@ fn run_inner(
     cwd: PathBuf,
     force_onboarding: bool,
     initial_session: Option<String>,
-) -> termagent_core::Result<()> {
+) -> rixagent_core::Result<()> {
     if !std::io::stdin().is_terminal() || !std::io::stdout().is_terminal() {
-        return Err(termagent_core::Error::Terminal(
-            "the terminal UI needs an interactive terminal. Run `termagent --web` and configure in the browser, or start termagent from a real terminal.".into(),
+        return Err(rixagent_core::Error::Terminal(
+            "the terminal UI needs an interactive terminal. Run `rixagent --web` and configure in the browser, or start rixagent from a real terminal.".into(),
         ));
     }
 
@@ -123,7 +123,7 @@ fn run_inner(
     }
     if size.width < 40 || size.height < 12 {
         restore_terminal();
-        return Err(termagent_core::Error::Terminal(format!(
+        return Err(rixagent_core::Error::Terminal(format!(
             "terminal reported {}x{}; resize it to at least 40x12 and retry. In Termux, reopen the terminal or run `stty rows 24 cols 80`.",
             size.width, size.height
         )));
@@ -153,7 +153,7 @@ fn restore_terminal() {
 fn event_loop(
     terminal: &mut Terminal<CrosstermBackend<std::io::Stdout>>,
     app: &mut App,
-) -> termagent_core::Result<()> {
+) -> rixagent_core::Result<()> {
     loop {
         terminal.draw(|frame| ui::draw(frame, app))?;
         app.tick = app.tick.wrapping_add(1);

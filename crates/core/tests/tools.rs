@@ -3,13 +3,13 @@ mod common;
 use std::path::Path;
 
 use serde_json::json;
-use termagent_core::tools::{self, ToolCtx};
+use rixagent_core::tools::{self, ToolCtx};
 
 fn ctx(root: &Path) -> ToolCtx {
     ToolCtx::new(root.to_path_buf())
 }
 
-async fn run(root: &Path, name: &str, args: serde_json::Value) -> termagent_core::Result<String> {
+async fn run(root: &Path, name: &str, args: serde_json::Value) -> rixagent_core::Result<String> {
     let all = tools::all();
     let tool = all.iter().find(|t| t.name() == name).unwrap();
     let c = ctx(root);
@@ -215,7 +215,7 @@ async fn bash_times_out_and_truncates() {
     let big = run(
         dir.path(),
         "bash",
-        json!({"command": "yes termagent | head -c 90000"}),
+        json!({"command": "yes rixagent | head -c 90000"}),
     )
     .await
     .unwrap();

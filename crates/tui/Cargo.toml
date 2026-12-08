@@ -1,11 +1,11 @@
 [package]
-name = "termagent-tui"
+name = "rixagent-tui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-termagent-core = { path = "../core" }
+rixagent-core = { path = "../core" }
 ratatui = "0.29"
 crossterm = "0.28"
 tokio = { workspace = true }

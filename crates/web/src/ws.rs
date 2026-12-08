@@ -8,7 +8,7 @@ use axum::routing::get;
 use axum::Router;
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{json, Value};
-use termagent_core::{session, Effort};
+use rixagent_core::{session, Effort};
 use tokio::sync::broadcast::error::RecvError;
 use tokio_util::sync::CancellationToken;
 
@@ -138,7 +138,7 @@ async fn handle_client(state: &State, raw: &str) {
                     st.broadcast(json!({"type": "session", "session": crate::state::session_payload(&meta, None)}));
                 }
                 match result {
-                    Some(Ok(())) | Some(Err(termagent_core::Error::Cancelled)) => {}
+                    Some(Ok(())) | Some(Err(rixagent_core::Error::Cancelled)) => {}
                     Some(Err(e)) => {
                         st.broadcast(json!({"type": "error", "message": e.to_string()}))
                     }
