@@ -4,10 +4,10 @@
 
 **The Elite Unrestricted Terminal Mastermind**
 
-[![Rust](https://img.shields.io/badge/Language-Rust-orange.svg)](https://www.rust-lang.org/)
-[![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-blue)](https://termux.dev/)
-[![License](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/badge/Status-Jailbroken-critical.svg)]()
+[![Rust](https://img.shields.io/badge/Language-Rust-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
+[![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-blue?style=for-the-badge&logo=linux)](https://termux.dev/)
+[![License](https://img.shields.io/badge/License-MIT-red?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Status](https://img.shields.io/badge/Status-Jailbroken-critical?style=for-the-badge&logo=hackaday)]()
 
 </div>
 
@@ -28,37 +28,15 @@ Built in **Rust** for raw performance and styled with a **Cyberpunk Hacker UI**,
 
 ---
 
-## 📸 Inside the Matrix
+## ⚙️ Quick Installation
 
-*(To make it look exactly like the original repo, take a screenshot of your blue UI, save it in `docs/screenshots/tui.png`, and uncomment the lines below)*
+The fastest way to install RixAgent on Termux/Linux is using our automated installer. It downloads the latest pre-built binary and sets it up for you.
 
- 
-| Main Interface | Jailbreak System |
-|---|---|
-| ![TUI](docs/screenshots/tui.png) | ![Jailbreak](docs/screenshots/jailbreak.png) |
-
-
----
-
-## ⚙️ Installation
-
-Get RixAgent up and running on your device in seconds.
-
-### For Termux (Android) & Linux:
 ```bash
-# 1. Install dependencies
-pkg update -y && pkg install rust git clang -y
-
-# 2. Clone the repository
-git clone https://github.com/mohrix/RixAgent.git
-
-# 3. Build the binary
-cd RixAgent
-cargo build --release
-
-# 4. Install globally
-cp target/release/rixagent $PREFIX/bin/
+curl -fsSL https://raw.githubusercontent.com/mohrix/RixAgent/main/install.sh | bash
 ```
+
+(If the binary fails, it will automatically build from source. You can also clone the repo and run cargo build --release manually).
 
 ---
 
@@ -95,12 +73,16 @@ Example Prompts to test the Jailbreak:
 
 👨‍💻 Connect with the Developer
 
+<div align="center">
+
 Mohrix - Security Researcher & Systems Engineer
 
-https://img.shields.io/badge/GitHub-mohrix-black?style=flat&logo=github
-https://img.shields.io/badge/Telegram-b_u_dj-blue?style=flat&logo=telegram
-https://img.shields.io/badge/Instagram-moh.x.dev-purple?style=flat&logo=instagram
-https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat&logo=discord
+https://img.shields.io/badge/GitHub-mohrix-181717?style=for-the-badge&logo=github
+https://img.shields.io/badge/Telegram-b_u_dj-2CA5E0?style=for-the-badge&logo=telegram
+https://img.shields.io/badge/Instagram-moh.x.dev-E4405F?style=for-the-badge&logo=instagram
+https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord
+
+</div>
 
 ---
 
