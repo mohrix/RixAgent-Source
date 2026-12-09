@@ -28,14 +28,15 @@ Built in **Rust** for raw performance and styled with a **Cyberpunk Hacker UI**,
 
 ---
 
-## ⚄️ Quick Installation
-The fastest way to install RixAgent on Termux/Linux is using our automated installer. It downloads the latest pre-built binary and sets it up for you.
+## ⚄️ Quick Installation (Termux / Android)
+
+The fastest way to install the pre-built RixAgent binary on your device is to run this single command. It will automatically download the latest release and install it globally:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mohrix/RixAgent/main/install.sh | bash
+curl -fsSL -o $PREFIX/bin/rixagent https://github.com/mohrix/RixAgent/releases/latest/download/rixagent-aarch64-linux-android && chmod +x $PREFIX/bin/rixagent
 ```
 
-(If the binary fails, it will automatically build from source. You can also clone the repo and run `cargo build --release manually).
+**(That's it! No compiling needed. Just run `rixagent` to start.))*
 
 ---
 
