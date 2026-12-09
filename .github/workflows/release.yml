@@ -1,4 +1,4 @@
-name: Release RixAgent
+name: Build and Release RixAgent
 
 on:
   push:
@@ -9,43 +9,39 @@ permissions:
   contents: write
 
 jobs:
-  build-release:
-    name: Build and Upload Binary
+  build-android:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        include:
-          - target: x86_64-unknown-linux-gnu
-            os: linux
-            arch: x64
-          - target: aarch64-unknown-linux-gnu
-            os: linux
-            arch: arm64
-          - target: x86_64-apple-darwin
-            os: darwin
-            arch: x64
-          - target: aarch64-apple-darwin
-            os: darwin
-            arch: arm64
-          - target: x86_64-pc-windows-msvc
-            os: win32
-            arch: x64
     steps:
-      - name: Checkout repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install Rust toolchain
+      - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: aarch64-linux-android
 
-      - name: Build binary
-        run: cargo build --release --target ${{ matrix.target }}
-
-      - name: Upload binary to release
-        uses: taiki-e/upload-rust-binary-action@v1
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
         with:
-          bin: rixagent
-          target: ${{ matrix.target }}
-          archive: rixagent-${{ matrix.target }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          ndk-version: r26b
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Build for Android (Termux)
+        run: cargo ndk -t arm64-v8a build --release
+        env:
+          NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+
+      - name: Prepare Binary
+        run: |
+          cp target/aarch64-linux-android/release/rixagent ./rixagent-aarch64-linux-android
+          chmod +x ./rixagent-aarch64-linux-android
+
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v1
+        with:
+          files: rixagent-aarch64-linux-android
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

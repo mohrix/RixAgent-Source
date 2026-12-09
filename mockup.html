@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>RixAgent Mockup</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .window {
+            background: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .titlebar {
+            background: #2d2d2d;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+        .title { color: #888; font-size: 12px; margin-left: 15px; font-family: monospace; }
+        .content img { width: 100%; display: block; }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="titlebar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <div class="title">rixagent — bash — 120x40</div>
+        </div>
+        <div class="content">
+            <!-- المسار الصحيح للصورة -->
+            <img src="tui.png" alt="RixAgent">
+        </div>
+    </div>
+</body>
+</html>

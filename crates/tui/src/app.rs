@@ -136,6 +136,7 @@ pub const SLASH_COMMANDS: &[(&str, &str)] = &[
     ("/clear", "start a clean session"),
     ("/about", "Developer info and contacts"),
     ("/skills", "list available custom skills"),
+    ("/update", "check for updates from GitHub"),
     ("/exit", "quit rixagent"),
 ];
 

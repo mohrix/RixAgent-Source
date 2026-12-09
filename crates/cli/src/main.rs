@@ -409,3 +409,24 @@ fn check_for_updates() {
         }
     }
 }
+
+fn perform_update() {
+    println!("🔄 Checking for updates...");
+    match self_update::backends::github::Update::configure()
+        .repo_owner("mohrix")
+        .repo_name("RixAgent")
+        .bin_name("rixagent")
+        .current_version(env!("CARGO_PKG_VERSION"))
+        .build()
+        .and_then(|b| b.update())
+    {
+        Ok(status) => {
+            if status.updated() {
+                println!("✅ Successfully updated to version {}", status.version());
+            } else {
+                println!("✅ You are already on the latest version ({}).", status.version());
+            }
+        }
+        Err(e) => println!("❌ Update failed: {}", e),
+    }
+}
