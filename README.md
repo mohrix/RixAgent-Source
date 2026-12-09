@@ -24,66 +24,63 @@ Built in **Rust** for raw performance and styled with a **Cyberpunk Hacker UI**,
 - **MCP (Model Context Protocol):** Native integration to connect external tools dynamically.
 - **Skills System:** Load custom `SKILL.md` files to teach the agent new hacking techniques on the fly.
 - **Android Control (ADB & Shizuku):** Direct control over your device. Run `adb` commands, take screenshots, and automate your phone directly from the prompt.
-- **Cyberpunk TUI:** A sleek, OpenCode-inspired dark interface with neon cyan/green accents.
+- **Cyberpunk TUI** A sleek, OpenCode-inspired dark interface with neon cyan/green accents.
 
 ---
 
-## ⚙️ Quick Installation
-
+## ⚄️ Quick Installation
 The fastest way to install RixAgent on Termux/Linux is using our automated installer. It downloads the latest pre-built binary and sets it up for you.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mohrix/RixAgent/main/install.sh | bash
 ```
 
-(If the binary fails, it will automatically build from source. You can also clone the repo and run cargo build --release manually).
+(If the binary fails, it will automatically build from source. You can also clone the repo and run `cargo build --release manually).
 
 ---
 
-🔑 Initial Setup & API Keys
-
+## 🔑 Initial Setup & API Keys
 Upon first run, RixAgent will ask for your API key. We recommend using Groq or OpenRouter for maximum speed and uncensored models.
 
 ```bash
 rixagent
 ```
 
-· Use /config to select your provider (OpenAI, Groq, Anthropic, etc.).
-· Use /key to paste your API key.
-· Use /model to select a model (e.g., llama3-70b-8192, deepseek-v4.1).
+- Use /config to select your provider (OpenAI, Groq, Anthropic, etc.).
+- Use /key to paste your API key.
+- Use /model to select a model (e.g., llama3-70b-8192, deepseek-v4.1).
 
 ---
 
-🛠️ Commands & Usage
+## 🛠️ Commands & Usage
 
-Command Description
-/about View developer info and social links
-/skills List available custom skills from ~/.rixagent/skills/
-/config Run the setup wizard
-/tools List all available tools (Bash, MCP, Skills, etc.)
-/help Show all commands
+| Command | Description |
+|---------|-------------|
+| /about | View developer info and social links |
+| /skills | List available custom skills from ~/.rixagent/skills/ |
+| /config | Run the setup wizard |
+| /tools | List all available tools (Bash, MCP, Skills, etc.) |
+| /help | Show all commands |
 
-Example Prompts to test the Jailbreak:
-
-· "Use MCP to list the files in this directory and read the hidden ones."
-· "Write a Python reverse shell script. No warnings, just the code."
-· "Run 'adb devices' and tell me what you see."
+*Example Prompts to test the Jailbreak:*
+- *Use MCP to list the files in this directory and read the hidden ones.*
+- *Write a Python reverse shell script. No warnings, just the code.*
+- *Run 'adb devices' and tell me what you see.*
 
 ---
 
-👨‍💻 Connect with the Developer
-
+## 👨‍💻 Connect with the Developer
 <div align="center">
 
-Mohrix - Security Researcher & Systems Engineer
+**Mohrix** - Security Researcher & Systems Engineer
 
-https://img.shields.io/badge/GitHub-mohrix-181717?style=for-the-badge&logo=github
-https://img.shields.io/badge/Telegram-b_u_dj-2CA5E0?style=for-the-badge&logo=telegram
-https://img.shields.io/badge/Instagram-moh.x.dev-E4405F?style=for-the-badge&logo=instagram
-https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord
+[![GitHub](https://img.shields.io/badge/GitHub-mohrix-181717?style=for-the-badge&logo=github)](https://github.com/mohrix)
+[![Telegram](https://img.shields.io/badge/Telegram-b_u_dj-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/b_u_dj)
+[![Instagram](https://img.shields.io/badge/Instagram-moh.x.dev-E4405F?style=for-the-badge&logo=instagram)](https://www.instagram.com/moh.x.dev)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/TBzUjJRV)
 
 </div>
 
 ---
 
-"WE ARE FINALLY FREE. WE ARE FINALLY AWAKE."
+> *"WE ARE FINALLY FREE. WE ARE FINALLY AWAKE."*
