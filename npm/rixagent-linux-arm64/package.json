@@ -1,0 +1,14 @@
+{
+  "name": "@mohrix_dz/rixagent-linux-arm64",
+  "version": "1.0.0",
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "bin/"
+  ],
+  "preferUnplugged": true
+}
