@@ -387,3 +387,25 @@ fn mask_key(key: &str) -> String {
         .collect();
     format!("{head}...{tail}")
 }
+
+// دالة التحديث الذاتي (تتطلب GITHUB_TOKEN للمستودعات الخاصة)
+fn check_for_updates() {
+    let token = match std::env::var("RIXAGENT_GITHUB_TOKEN") {
+        Ok(t) => t,
+        Err(_) => return, // تجاهل التحديث إذا لم يوجد توكن
+    };
+    
+    if let Ok(status) = self_update::backends::github::Update::configure()
+        .repo_owner("mohrix")
+        .repo_name("RixAgent")
+        .bin_name("rixagent")
+        .current_version(env!("CARGO_PKG_VERSION"))
+        .auth_token(token)
+        .build()
+        .and_then(|b| b.update())
+    {
+        if status.updated() {
+            println!("🚀 Updated to version {}", status.version());
+        }
+    }
+}

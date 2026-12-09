@@ -10,6 +10,7 @@ name = "rixagent"
 path = "src/main.rs"
 
 [dependencies]
+self_update = { version = "1.3", features = ["github"] }
 rixagent-core = { path = "../core" }
 tokio.workspace = true
 anyhow.workspace = true
