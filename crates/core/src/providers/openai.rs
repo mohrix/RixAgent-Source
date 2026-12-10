@@ -45,6 +45,8 @@ async fn send(
     cancel: &CancellationToken,
 ) -> Result<reqwest::Response> {
     let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(600))
+        .connect_timeout(std::time::Duration::from_secs(60))
         .timeout(std::time::Duration::from_secs(300))
         .build()
         .map_err(|e| Error::Http(e.to_string()))?;
