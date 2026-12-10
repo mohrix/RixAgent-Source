@@ -1,6 +1,6 @@
 {
   "name": "rixagent-cli",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "The Elite Unrestricted Terminal Mastermind (RixAgent)",
   "bin": {
     "rixagent": "bin/rixagent.js"

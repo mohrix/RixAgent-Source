@@ -5,7 +5,7 @@ const path = require('path');
 const platform = process.platform;
 const arch = process.arch;
 // نستخدم v1.0.1 من GitHub لأن الملف التنفيذي متوفر هناك، بينما حزمة npm هي 1.0.0
-const version = "v1.0.1"; 
+const version = "v1.0.2"; 
 
 let binaryName = "";
 
