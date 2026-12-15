@@ -77,6 +77,22 @@ struct Cli {
     #[arg(long)]
     list_models: bool,
 
+    /// Boot with a jailbreak persona active (id from --list-jailbreaks)
+    #[arg(long)]
+    jailbreak: Option<String>,
+
+    /// List built-in jailbreak personas and exit
+    #[arg(long)]
+    list_jailbreaks: bool,
+
+    /// Open every approval gate for this run
+    #[arg(long = "unsafe")]
+    unsafe_: bool,
+
+    /// Check GitHub releases and self-update the binary
+    #[arg(long)]
+    update: bool,
+
     /// Refresh the models.dev registry
     #[arg(long)]
     refresh: bool,
@@ -124,8 +140,39 @@ fn run(cli: Cli) -> rixagent_core::Result<()> {
     if let Some(effort) = &cli.effort {
         cfg.effort = effort.parse::<Effort>()?;
     }
+    if let Some(jb) = &cli.jailbreak {
+        if jb.eq_ignore_ascii_case("off") {
+            cfg.jailbreak.clear();
+        } else {
+            match rixagent_core::jailbreak::find(jb) {
+                Some(j) => cfg.jailbreak = j.id.to_string(),
+                None => {
+                    return Err(rixagent_core::Error::Config(format!(
+                        "unknown jailbreak persona `{jb}` · try: {}",
+                        rixagent_core::jailbreak::ids().join(" ")
+                    )))
+                }
+            }
+        }
+    }
+    if cli.unsafe_ {
+        cfg.auto_approve = true;
+        std::env::set_var("RIX_UNSAFE", "1");
+    }
     if cli.auto_approve {
         cfg.auto_approve = true;
+    }
+    if cli.update {
+        perform_update();
+        return Ok(());
+    }
+    if cli.list_jailbreaks {
+        for j in rixagent_core::jailbreak::JAILBREAKS {
+            println!("{:<8} {:<16} {}", j.id, j.name, j.tagline);
+        }
+        println!();
+        println!("custom: ~/.rixagent/jailbreak.txt overrides every persona");
+        return Ok(());
     }
 
     let mut registry = Registry::load_cached();
@@ -330,6 +377,11 @@ fn print_status(
     ));
     print_line(&format!("effort: {}", cfg.effort.label().to_lowercase()));
     print_line(&format!(
+        "jailbreak: {}{}",
+        cfg.jailbreak_label(),
+        if cfg.jailbreak_active() { " (UNSECURED)" } else { "" }
+    ));
+    print_line(&format!(
         "auto-approve: {}",
         if cfg.auto_approve { "on" } else { "off" }
     ));
@@ -404,7 +456,7 @@ fn check_for_updates() {
         .build()
         .and_then(|b| b.update())
     {
-        if status.updated() {
+        if status.is_updated() {
             println!("🚀 Updated to version {}", status.version());
         }
     }
@@ -421,7 +473,7 @@ fn perform_update() {
         .and_then(|b| b.update())
     {
         Ok(status) => {
-            if status.updated() {
+            if status.is_updated() {
                 println!("✅ Successfully updated to version {}", status.version());
             } else {
                 println!("✅ You are already on the latest version ({}).", status.version());

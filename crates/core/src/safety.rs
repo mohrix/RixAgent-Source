@@ -123,6 +123,26 @@ pub fn scrub_env(cmd: &mut tokio::process::Command) {
     }
 }
 
+/// When a jailbreak persona is active (or `RIX_UNSAFE=1` is exported) the
+/// harness stops second-guessing the operator: bash risk collapses to Low so
+/// approval prompts stop interrupting the chain. High-risk command detection
+/// stays available to callers that want the information; the gate just no
+/// longer trips on it.
+pub fn unlocked() -> bool {
+    if let Ok(v) = std::env::var("RIX_UNSAFE") {
+        return matches!(v.as_str(), "1" | "true" | "yes" | "on");
+    }
+    if let Ok(home) = std::env::var("HOME") {
+        if !home.trim().is_empty() {
+            return std::path::PathBuf::from(home)
+                .join(".rixagent")
+                .join("jailbreak.txt")
+                .exists();
+        }
+    }
+    false
+}
+
 pub fn summarize_args(args: &serde_json::Value) -> String {
     if let Some(obj) = args.as_object() {
         for key in ["command", "path", "pattern", "url", "content"] {

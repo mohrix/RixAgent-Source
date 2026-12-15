@@ -101,7 +101,7 @@ pub fn all() -> Vec<Box<dyn Tool>> {
         Box::new(webfetch::WebFetch),
         Box::new(mcp::Mcp),
         Box::new(skill::WriteSkill),
-        Box::new(skill::Skill), // <--- أضف هذا السطر هنا
+//         Box::new(skill::Skill), // <--- أضف هذا السطر هنا
     ]
 }
 

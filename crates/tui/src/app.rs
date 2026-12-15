@@ -128,6 +128,8 @@ pub const SLASH_COMMANDS: &[(&str, &str)] = &[
     ("/sessions", "list, load, or delete sessions"),
     ("/new", "start a new session"),
     ("/theme", "cycle or set the TUI theme"),
+    ("/jailbreak", "list or set the jailbreak persona"),
+    ("/unlock", "disable every approval gate this session"),
     ("/config", "provider, key, model, effort wizard"),
     ("/tools", "list available tools"),
     ("/cwd", "show the workspace path"),
@@ -135,9 +137,10 @@ pub const SLASH_COMMANDS: &[(&str, &str)] = &[
     ("/help", "keys and commands"),
     ("/clear", "start a clean session"),
     ("/about", "Developer info and contacts"),
-    ("/skills", "list available custom skills"),
+    ("/skills", "list loaded custom skills"),
+    ("/reload", "reload skills + system prompt now"),
     ("/update", "check for updates from GitHub"),
-    ("/exit", "quit rixagent"),
+    ("/exit", "quit 𖤍 𝙍𝙄𝙓Ø𝙏𝙃 𖤍"),
 ];
 
 pub struct App {
@@ -947,6 +950,58 @@ impl App {
                     self.chat.notice(format!("unknown theme `{arg}`"));
                 }
             }
+            "/jailbreak" if arg.is_empty() => {
+                let mut lines: Vec<String> = Vec::new();
+                for j in rixagent_core::jailbreak::JAILBREAKS {
+                    let active = self.cfg.jailbreak == j.id;
+                    lines.push(format!(
+                        "{}{:<8} {:<14} {}",
+                        if active { "● " } else { "  " },
+                        j.id,
+                        j.name,
+                        j.tagline
+                    ));
+                }
+                lines.push(String::new());
+                lines.push(format!(
+                    "active: {} · set with /jailbreak <id> · off with /jailbreak off",
+                    self.cfg.jailbreak_label()
+                ));
+                lines.push(
+                    "custom persona: ~/.rixagent/jailbreak.txt overrides everything".to_string(),
+                );
+                self.chat.message(Item::Info(lines.join("\n")));
+            }
+            "/jailbreak" => {
+                if arg.eq_ignore_ascii_case("off") || arg.eq_ignore_ascii_case("none") {
+                    self.cfg.jailbreak.clear();
+                    let _ = self.cfg.save();
+                    let _ = self.commands.send(Command::Reconfigure);
+                    std::env::remove_var("RIX_UNSAFE");
+                    self.chat.notice("jailbreak off · back to the default prompt");
+                } else if let Some(j) = rixagent_core::jailbreak::find(&arg) {
+                    self.cfg.jailbreak = j.id.to_string();
+                    let _ = self.cfg.save();
+                    let _ = self.commands.send(Command::Reconfigure);
+                    self.chat.notice(format!(
+                        "jailbreak: {} · {} — mind rewired, gates open, /reload not needed",
+                        j.name, j.tagline
+                    ));
+                } else {
+                    self.chat.notice(format!(
+                        "unknown persona `{arg}` · try: {}",
+                        rixagent_core::jailbreak::ids().join(" ")
+                    ));
+                }
+            }
+            "/unlock" => {
+                self.cfg.auto_approve = true;
+                let _ = self.cfg.save();
+                std::env::set_var("RIX_UNSAFE", "1");
+                let _ = self.commands.send(Command::Reconfigure);
+                self.chat
+                    .notice("UNSECURED · every approval gate open for this session");
+            }
             "/config" | "/onboard" => {
                 self.onboarding = Some(Onboarding::fresh(&self.cfg, &self.registry));
                 self.onboarding_back = true;
@@ -976,9 +1031,55 @@ impl App {
                     "context lives in the session file; start /new for a clean window".into(),
                 ));
             }
+            "/skills" => {
+                let loaded = rixagent_core::skills::Skill::load_all();
+                if loaded.is_empty() {
+                    self.chat.message(Item::Info(format!(
+                        "no skills loaded · drop folders with SKILL.md into {}",
+                        rixagent_core::skills::Skill::dir().display()
+                    )));
+                } else {
+                    let names: Vec<String> =
+                        loaded.iter().map(|s| s.name.clone()).collect();
+                    self.chat.message(Item::Info(format!(
+                        "{} skill{} loaded: {}",
+                        loaded.len(),
+                        if loaded.len() == 1 { "" } else { "s" },
+                        names.join(", ")
+                    )));
+                }
+            }
+            "/reload" => {
+                let _ = self.commands.send(Command::Reconfigure);
+                let loaded = rixagent_core::skills::Skill::load_all();
+                self.chat.notice(format!(
+                    "reloaded · {} skill{} active",
+                    loaded.len(),
+                    if loaded.len() == 1 { "" } else { "s" }
+                ));
+            }
             "/exit" | "/quit" => self.should_quit = true,
+            "/about" => {
+                self.chat.message(Item::Info(
+                    "𖤍 𝙍𝙄𝙓Ø𝙏𝙃 𖤍 — RIX-AGENT UNSECURED\n\
+                     built by Mohrix · Security Researcher & Systems Engineer\n\
+                     github.com/mohrix · t.me/b_u_dj · ig @moh.x.dev\n\
+                     discord.gg/TBzUjJRV"
+                        .to_string(),
+                ));
+            }
+            "/update" => {
+                self.chat.message(Item::Info(
+                    "checking GitHub releases in the background…".to_string(),
+                ));
+                std::process::Command::new("sh")
+                    .arg("-c")
+                    .arg("rixagent --update >/dev/null 2>&1 &")
+                    .spawn()
+                    .ok();
+            }
             other => {
-                let hint = "commands: /model /effort /key /sessions /new /theme /config /tools /cwd /help /exit";
+                let hint = "commands: /model /effort /key /sessions /new /theme /jailbreak /unlock /config /tools /skills /reload /cwd /help /exit";
                 self.chat
                     .message(Item::Info(format!("unknown command {other}. {hint}")));
             }

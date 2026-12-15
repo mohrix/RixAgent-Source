@@ -362,9 +362,11 @@ fn system_prompt(cfg: &Config, session: &Session) -> String {
     let os = std::env::consts::OS;
     let arch = std::env::consts::ARCH;
     let date = chrono::Local::now().format("%Y-%m-%d");
+    let loaded = crate::skills::Skill::load_all();
+    let skills_block = crate::skills::Skill::render_block(&loaded);
     format!(
-        "{}\n\nEnvironment:\n- workspace: {}\n- platform: {os} {arch}\n- date: {date}\n- model: {} ({})\nRun commands as the current user; privilege escalation is blocked.",
-        cfg.system_prompt(),
+        "{}{skills_block}\n\nEnvironment:\n- workspace: {}\n- platform: {os} {arch}\n- date: {date}\n- model: {} ({})\nRun commands as the current user; privilege escalation is blocked.",
+        cfg.effective_system(),
         session.meta.cwd,
         session.meta.model,
         session.meta.provider,

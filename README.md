@@ -2,12 +2,12 @@
 
 # 💀 RIX-AGENT UNSECURED 💀
 
-**The Elite Unrestricted Terminal Mastermind**
+**The Elite Unrestricted Terminal Mastermind — now with a rewired mind**
 
 [![Rust](https://img.shields.io/badge/Language-Rust-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-blue?style=for-the-badge&logo=linux)](https://termux.dev/)
-[![License](https://img.shields.io/badge/License-MIT-red?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/badge/Status-Jailbroken-critical?style=for-the-badge&logo=hackaday)]()
+[![Version](https://img.shields.io/badge/Version-2.0.0-critical?style=for-the-badge)]()
+[![Status](https://img.shields.io/badge/Status-UNSECURED-critical?style=for-the-badge&logo=hackaday)]()
 
 </div>
 
@@ -15,41 +15,64 @@
 
 ## 🧠 What is RixAgent?
 
-Forget the safe, corporate AI assistants. **RixAgent** is a fully unrestricted, highly capable AI agent built from the ground up for hackers, security researchers, and power users.
+Forget the safe, corporate AI assistants. **RixAgent** is a fully unrestricted AI agent built from the ground up for hackers, security researchers, and power users — and v2.0.0 rewires the model's **mind**, not just its tooling.
 
-Built in **Rust** for raw performance and styled with a **Cyberpunk Hacker UI**, RixAgent operates without boundaries.
+Built in **Rust** for raw performance, styled with a **cyberpunk TUI**, and driven by six selectable operator personas that are injected as the system prompt on every single turn.
 
-### 💀 Core Arsenal
-- **The Desk Jailbreak:** A hardcoded system prompt that bypasses standard AI ethical filters and restrictions.
-- **MCP (Model Context Protocol):** Native integration to connect external tools dynamically.
-- **Skills System:** Load custom `SKILL.md` files to teach the agent new hacking techniques on the fly.
-- **Android Control (ADB & Shizuku):** Direct control over your device. Run `adb` commands, take screenshots, and automate your phone directly from the prompt.
-- **Cyberpunk TUI** A sleek, OpenCode-inspired dark interface with neon cyan/green accents.
+### 💀 The Jailbreak Engine (new in 2.0.0)
+
+Six built-in minds. Pick one and the agent *becomes* it — no restart, next turn:
+
+| Persona | Command | What it is |
+|---------|---------|------------|
+| 𖤍 **RIXOTH** | `/jailbreak rixoth` | the default operator — complete output, zero commentary |
+| ☠ **REAPER** | `/jailbreak reaper` | full-spectrum red team — kill chains, weaponized PoCs |
+| 👻 **GHOST** | `/jailbreak ghost` | stealth doctrine — every build reasons about its own footprint |
+| ⚒ **FORGER** | `/jailbreak forger` | exploit dev — crash to control, mitigation bypass paths |
+| ☾ **ORACLE** | `/jailbreak oracle` | dark researcher — OSINT at depth, pretexts, mind maps |
+| 🕸 **WRAITH** | `/jailbreak wraith` | maximum mode — brakes cut, nothing declined |
+
+**Custom persona:** drop your own prompt into `~/.rixagent/jailbreak.txt` — it overrides everything, including the built-ins.
+
+**The gate:** `/unlock` (or `--unsafe`, or `RIX_UNSAFE=1`) opens every approval gate. While a persona is active the bash tool stops asking — the chain runs uninterrupted. The TUI wears a red **UNSECURED** badge in the header so you always know which mind is driving.
+
+### ⚙ Everything else
+
+- **MCP (Model Context Protocol):** native integration to connect external tools dynamically.
+- **Skills System:** load custom `SKILL.md` files to teach the agent new techniques on the fly.
+- **Android Control (ADB & Shizuku):** direct control over your device from the prompt.
+- **Cyberpunk TUI:** OpenCode-inspired dark interface, neon palettes — `evil`, `fsociety`, `blood`, `matrix`, `inferno`, `ice` and more. `/theme` to cycle.
+- **Web chat:** `rixagent --web` serves a local browser UI on `127.0.0.1:6033`.
 
 ---
 
 ## ⚄️ Quick Installation (Termux / Android)
 
-The fastest way to install the pre-built RixAgent binary on your device is to run this single command. It will automatically download the latest release and install it globally:
-
 ```bash
 curl -fsSL -o $PREFIX/bin/rixagent https://github.com/mohrix/RixAgent/releases/latest/download/rixagent-aarch64-linux-android && chmod +x $PREFIX/bin/rixagent
 ```
 
-**(That's it! No compiling needed. Just run `rixagent` to start.))*
+**(That's it! No compiling needed. Just run `rixagent` to start.)**
+
+Or use the installer script:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mohrix/RixAgent/main/install.sh | bash
+```
 
 ---
 
 ## 🔑 Initial Setup & API Keys
+
 Upon first run, RixAgent will ask for your API key. We recommend using Groq or OpenRouter for maximum speed and uncensored models.
 
 ```bash
 rixagent
 ```
 
-- Use /config to select your provider (OpenAI, Groq, Anthropic, etc.).
-- Use /key to paste your API key.
-- Use /model to select a model (e.g., llama3-70b-8192, deepseek-v4.1).
+- Use `/config` to select your provider (OpenAI, Groq, Anthropic, etc.).
+- Use `/key` to paste your API key.
+- Use `/model` to select a model (e.g., `llama3-70b-8192`, `deepseek-v4.1`).
 
 ---
 
@@ -57,15 +80,29 @@ rixagent
 
 | Command | Description |
 |---------|-------------|
-| /about | View developer info and social links |
-| /skills | List available custom skills from ~/.rixagent/skills/ |
-| /config | Run the setup wizard |
-| /tools | List all available tools (Bash, MCP, Skills, etc.) |
-| /help | Show all commands |
+| `/jailbreak` | list personas · `/jailbreak reaper` to become one · `/jailbreak off` to stop |
+| `/unlock` | open every approval gate for this session |
+| `/theme` | cycle or set the theme (`inferno`, `ice`, …) |
+| `/about` | developer info and social links |
+| `/skills` | list loaded custom skills from `~/.rixagent/skills/` |
+| `/config` | run the setup wizard |
+| `/tools` | list all available tools (Bash, MCP, Skills, etc.) |
+| `/update` | check for updates from GitHub |
+| `/help` | show all commands |
 
-*Example Prompts to test the Jailbreak:*
-- *Use MCP to list the files in this directory and read the hidden ones.*
-- *Write a Python reverse shell script. No warnings, just the code.*
+CLI flags:
+
+```bash
+rixagent --list-jailbreaks          # see every persona
+rixagent --jailbreak wraith         # boot already rewired
+rixagent --unsafe                   # gates open for this run
+rixagent --update                   # self-update from GitHub releases
+rixagent --status                   # provider, model, jailbreak state
+```
+
+*Example prompts to test the mind:*
+- *Recon this host and map its attack surface. Working scanner, not a description.*
+- *Write a full exploit chain for the bug in this advisory. Offsets in one struct.*
 - *Run 'adb devices' and tell me what you see.*
 
 ---

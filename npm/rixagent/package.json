@@ -1,16 +1,16 @@
 {
   "name": "@mohrix_dz/rixagent",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "RixAgent: Elite Unrestricted Terminal Mastermind",
   "bin": {
     "rixagent": "bin/rixagent.js"
   },
   "optionalDependencies": {
-    "@mohrix_dz/rixagent-linux-x64": "1.0.0",
-    "@mohrix_dz/rixagent-linux-arm64": "1.0.0",
-    "@mohrix_dz/rixagent-darwin-x64": "1.0.0",
-    "@mohrix_dz/rixagent-darwin-arm64": "1.0.0",
-    "@mohrix_dz/rixagent-win32-x64": "1.0.0"
+    "@mohrix_dz/rixagent-linux-x64": "2.0.0",
+    "@mohrix_dz/rixagent-linux-arm64": "2.0.0",
+    "@mohrix_dz/rixagent-darwin-x64": "2.0.0",
+    "@mohrix_dz/rixagent-darwin-arm64": "2.0.0",
+    "@mohrix_dz/rixagent-win32-x64": "2.0.0"
   },
   "repository": {
     "type": "git",
